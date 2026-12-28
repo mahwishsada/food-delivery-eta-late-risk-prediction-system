@@ -1,2 +1,50 @@
-# food-delivery-eta-late-risk-prediction-system
-Food delivery ETA and late-risk prediction project.
+# Food Delivery ETA & Late-Risk Prediction System
+
+End-to-end analysis and prediction for food-delivery arrival times and late-order risk using Python, pandas, and scikit-learn.
+
+**Repository:** https://github.com/mahwishsada/food-delivery-eta-late-risk-prediction-system
+**Live app:** Not deployed
+
+## Project overview
+
+The notebook cleans order data, explores delivery-time patterns, compares an ETA regressor with a mean baseline, benchmarks late-risk classifiers, and exposes a small example estimator.
+
+On the saved 70/30 split (random state 42), the notebook reports:
+
+| Task | Model | Held-out result |
+| --- | --- | --- |
+| ETA regression | Mean baseline | MAE 12.44 min, R² approximately 0 |
+| ETA regression | Linear Regression | MAE 6.33 min, R² 0.742 |
+| ETA regression | Decision Tree, depth 7 | MAE 5.53 min, R² 0.797 |
+| Late risk | Always-on-time baseline | Accuracy 69.6%, late recall 0% |
+| Late risk | Logistic Regression | Accuracy 88.9%, precision 84.8%, recall 77.3%, F1 0.809 |
+
+The 30.4% late-order share is the held-out test-set prevalence, not a model score. Results are from one fixed split and should be treated as an initial benchmark, not a production guarantee. The ETA ranges in the notebook are error-band heuristics from the held-out set, not calibrated prediction intervals.
+
+## Repository contents
+
+- `Delivery_Predictor_Project.ipynb` — cleaning, analysis, model comparison, leakage demonstration, and example predictions.
+- `requirements.txt` — Python packages used by the notebook.
+- `data/food_orders_project.csv` — expected local dataset path; the source CSV is not included in this repository.
+
+## Run the notebook
+
+1. Install Python 3.10+ and the listed packages:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+2. Obtain `food_orders_project.csv` from the project data source and place it in `data/food_orders_project.csv`. The notebook also checks the current directory and `/content/food_orders_project.csv` for Colab compatibility. The dataset is intentionally not committed here.
+3. Open `Delivery_Predictor_Project.ipynb` in Jupyter or upload it to Google Colab, then run all cells from top to bottom.
+
+## Modeling and data notes
+
+- `delivery_time_min` is the ETA target and is deliberately excluded from model features. The notebook demonstrates the resulting target leakage when it is added to the late-risk model; the artificial 96.8% accuracy is not a valid dispatch-time result.
+- `promised_time_min` is retained because it is available at dispatch in this analysis. Its importance is predictive association, not evidence that changing promised times changes actual delivery duration. If the production promise is calculated from this same ETA model, remove or redefine it to avoid a circular feature.
+- Median imputation, label normalization, duplicate removal, and filtering of implausible delivery times are performed before modeling. For a production evaluation, move learned preprocessing into training-only pipelines and validate across time or independent data to avoid optimistic leakage from a single random split.
+- Late-risk thresholds should be selected with operations stakeholders based on the relative cost of missed late orders and false alarms; accuracy alone is insufficient.
+
+## Dependencies
+
+The notebook uses NumPy, pandas, Matplotlib, Seaborn, and scikit-learn. See `requirements.txt` for package declarations.
