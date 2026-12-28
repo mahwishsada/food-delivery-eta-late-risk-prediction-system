@@ -48,3 +48,7 @@ The 30.4% late-order share is the held-out test-set prevalence, not a model scor
 ## Dependencies
 
 The notebook uses NumPy, pandas, Matplotlib, Seaborn, and scikit-learn. See `requirements.txt` for package declarations.
+
+## Licenses
+
+The project code and documentation are licensed under the MIT License in [`LICENSE`](LICENSE). The dataset is licensed separately under CC BY 4.0; see [`data/LICENSE.md`](data/LICENSE.md) for attribution instructions. These licenses do not replace the licenses of third-party dependencies.
