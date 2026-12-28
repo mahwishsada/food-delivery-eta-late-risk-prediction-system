@@ -25,7 +25,7 @@ The 30.4% late-order share is the held-out test-set prevalence, not a model scor
 
 - `Delivery_Predictor_Project.ipynb` — cleaning, analysis, model comparison, leakage demonstration, and example predictions.
 - `requirements.txt` — Python packages used by the notebook.
-- `data/food_orders_project.csv` — expected local dataset path; the source CSV is not included in this repository.
+- `data/food_orders_project.csv` — source dataset used by the notebook.
 
 ## Run the notebook
 
@@ -35,7 +35,7 @@ The 30.4% late-order share is the held-out test-set prevalence, not a model scor
    python -m pip install -r requirements.txt
    ```
 
-2. Obtain `food_orders_project.csv` from the project data source and place it in `data/food_orders_project.csv`. The notebook also checks the current directory and `/content/food_orders_project.csv` for Colab compatibility. The dataset is intentionally not committed here.
+2. The provided dataset is already at `data/food_orders_project.csv`. The notebook also checks the current directory and `/content/food_orders_project.csv` for Colab compatibility.
 3. Open `Delivery_Predictor_Project.ipynb` in Jupyter or upload it to Google Colab, then run all cells from top to bottom.
 
 ## Modeling and data notes

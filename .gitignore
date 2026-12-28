@@ -6,6 +6,3 @@ venv/
 
 # Jupyter
 .ipynb_checkpoints/
-
-# Local source data (not distributed with this repository)
-data/*.csv
