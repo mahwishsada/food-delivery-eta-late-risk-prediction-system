@@ -1,9 +1,22 @@
+---
+title: Food Delivery ETA & Late-Risk Prediction
+emoji: 🍔
+colorFrom: yellow
+colorTo: red
+sdk: gradio
+sdk_version: 6.34.0
+python_version: "3.10"
+app_file: app.py
+license: other
+short_description: Estimate delivery times and flag late-delivery risk.
+---
+
 # Food Delivery ETA & Late-Risk Prediction System
 
 End-to-end analysis and prediction for food-delivery arrival times and late-order risk using Python, pandas, and scikit-learn.
 
 **Repository:** https://github.com/mahwishsada/food-delivery-eta-late-risk-prediction-system
-**Live app:** Not deployed
+**Live app:** Not deployed yet. The repository is ready to publish as a Hugging Face Space.
 
 ## Project overview
 
@@ -24,10 +37,35 @@ The 30.4% late-order share is the held-out test-set prevalence, not a model scor
 ## Repository contents
 
 - `Delivery_Predictor_Project.ipynb` — cleaning, analysis, model comparison, leakage demonstration, and example predictions.
+- `app.py` — interactive Gradio application for ETA and late-risk predictions.
 - `requirements.txt` — Python packages used by the notebook.
 - `data/food_orders_project.csv` — source dataset used by the notebook.
 
-## Run the notebook
+## Run the app and notebook
+
+Run the interactive app locally:
+
+```bash
+python -m pip install -r requirements.txt
+python app.py
+```
+
+Then open the local URL printed by Gradio.
+
+## Deploy as a Hugging Face Space
+
+1. Create a **public Gradio Space** named `food-delivery-eta-late-risk-prediction-system` under the Hugging Face account. The Space README metadata is already configured for Gradio.
+2. Authenticate with Hugging Face Git credentials (`hf auth login`), then push this repository to the Space:
+
+   ```bash
+   git remote add huggingface https://huggingface.co/spaces/Mahwishsada/food-delivery-eta-late-risk-prediction-system
+   git push huggingface main
+   ```
+
+   If `huggingface` is already a remote, use `git remote set-url huggingface <Space Git URL>` instead.
+3. Hugging Face installs `requirements.txt` and builds the Space. The app trains its models from `data/food_orders_project.csv` at startup.
+
+Run the notebook:
 
 1. Install Python 3.10+ and the listed packages:
 
