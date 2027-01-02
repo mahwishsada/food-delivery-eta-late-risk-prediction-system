@@ -6,6 +6,7 @@ colorTo: red
 sdk: gradio
 sdk_version: 6.34.0
 python_version: "3.10"
+suggested_hardware: zero
 app_file: app.py
 license: other
 short_description: Estimate delivery times and flag late-delivery risk.
@@ -63,7 +64,7 @@ Then open the local URL printed by Gradio.
    ```
 
    If `huggingface` is already a remote, use `git remote set-url huggingface <Space Git URL>` instead.
-3. Hugging Face installs `requirements.txt` and builds the Space. The app trains its models from `data/food_orders_project.csv` at startup.
+3. Hugging Face installs `requirements.txt` and builds the Space. The app trains its models from `data/food_orders_project.csv` at startup. Its prediction callback uses the `spaces.GPU` decorator required by ZeroGPU, but the scikit-learn models themselves run on the CPU. Each prediction therefore requests a ZeroGPU slot without getting GPU acceleration; ZeroGPU quotas and queueing apply.
 
 Run the notebook:
 

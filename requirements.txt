@@ -4,3 +4,4 @@ matplotlib
 seaborn
 scikit-learn
 gradio==6.34.0
+spaces==0.53.0

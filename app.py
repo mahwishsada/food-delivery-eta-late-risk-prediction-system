@@ -3,6 +3,7 @@ from pathlib import Path
 import gradio as gr
 import numpy as np
 import pandas as pd
+import spaces
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
@@ -183,6 +184,7 @@ def load_and_train():
 ) = load_and_train()
 
 
+@spaces.GPU(duration=10)
 def predict_order(
     city,
     cuisine,
@@ -266,7 +268,9 @@ regression classifier trained from the included project dataset.
 
 The displayed ETA range is an empirical typical-error range, **not** a
 calibrated prediction interval. Model results are educational benchmarks and
-are not a guarantee of real-world delivery performance.
+are not a guarantee of real-world delivery performance. This app uses
+ZeroGPU only to satisfy Space hosting requirements; its scikit-learn models
+run on the CPU, and each prediction requests a ZeroGPU slot.
 """
     )
     with gr.Row():
